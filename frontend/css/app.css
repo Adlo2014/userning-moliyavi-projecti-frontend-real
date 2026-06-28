@@ -1,0 +1,171 @@
+/* =========================================================
+   DAFTAR — ilova qobig'i (sidebar + topbar + grid)
+   ========================================================= */
+
+.app-shell{
+  display:grid;
+  grid-template-columns:240px 1fr;
+  min-height:100vh;
+}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar{
+  background:linear-gradient(180deg, var(--ledger-deep), var(--ledger) 85%);
+  color:var(--white);
+  display:flex; flex-direction:column;
+  padding:24px 16px;
+  position:sticky; top:0; height:100vh;
+}
+.sidebar .brand{ display:flex; align-items:center; gap:10px; padding:0 8px 28px; }
+.sidebar .brand .mark{
+  width:36px; height:36px; border-radius:9px; background:var(--gold);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-display);
+  font-weight:700; color:var(--ledger-deep); font-size:17px; flex:none;
+}
+.sidebar .brand .name{ font-family:var(--font-display); font-size:18px; }
+
+.nav-section-label{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:rgba(251,249,243,.45); padding:14px 12px 6px;
+}
+.nav-link{
+  display:flex; align-items:center; gap:11px;
+  padding:10px 12px; border-radius:9px; color:rgba(251,249,243,.78);
+  font-size:14px; font-weight:500; cursor:pointer; transition:.15s;
+  margin-bottom:2px;
+}
+.nav-link svg{ flex:none; opacity:.85; }
+.nav-link:hover{ background:rgba(255,255,255,.08); color:#fff; }
+.nav-link.active{ background:rgba(255,255,255,.14); color:#fff; font-weight:600; }
+.nav-link.active svg{ opacity:1; }
+
+.sidebar-foot{ margin-top:auto; }
+.user-chip{
+  display:flex; align-items:center; gap:10px; padding:10px 12px;
+  background:rgba(255,255,255,.08); border-radius:12px; margin-bottom:8px;
+}
+.user-chip .avatar{
+  width:34px; height:34px; border-radius:50%; background:var(--gold-soft);
+  color:var(--ledger-deep); font-weight:700; font-size:13px;
+  display:flex; align-items:center; justify-content:center; flex:none; overflow:hidden;
+}
+.user-chip .avatar img{ width:100%; height:100%; object-fit:cover; }
+.user-chip .who{ overflow:hidden; }
+.user-chip .who b{ display:block; font-size:13px; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.user-chip .who span{ font-size:11.5px; color:rgba(251,249,243,.6); text-transform:capitalize; }
+
+.logout-btn{
+  width:100%; display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:10px; border-radius:9px; border:1px solid rgba(255,255,255,.18);
+  background:transparent; color:rgba(251,249,243,.85); cursor:pointer; font-size:13px; font-weight:600;
+  transition:.15s;
+}
+.logout-btn:hover{ background:rgba(255,255,255,.1); color:#fff; }
+
+/* ---------------- Topbar ---------------- */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  background:rgba(243,238,226,.85); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line-soft);
+  padding:16px 28px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.topbar h2{ font-family:var(--font-display); font-size:21px; margin:0; }
+.topbar .page-sub{ font-size:12.5px; color:var(--ink-soft); margin-top:1px; }
+.menu-toggle{ display:none; }
+
+.main-col{ display:flex; flex-direction:column; min-height:100vh; }
+.content{ padding:26px 28px 60px; flex:1; }
+
+/* ---------------- Stat cards ---------------- */
+.stat-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px;
+}
+.stat-card{
+  background:var(--white); border:1px solid var(--line-soft); border-radius:var(--r-lg);
+  padding:20px; position:relative; overflow:hidden; box-shadow:var(--shadow-card);
+}
+.stat-card .eyebrow{ margin-bottom:10px; }
+.stat-card .value{ font-family:var(--font-mono); font-size:28px; font-weight:600; letter-spacing:-.02em; }
+.stat-card .value small{ font-size:14px; font-weight:500; color:var(--ink-soft); }
+.stat-card.balance{ background:linear-gradient(150deg, var(--ledger-deep), var(--ledger)); color:#fff; border:none; }
+.stat-card.balance .eyebrow{ color:rgba(251,249,243,.6); }
+.stat-card.balance .value{ color:#fff; }
+.stat-card .delta{ font-size:12px; margin-top:6px; display:flex; align-items:center; gap:4px; }
+.stat-card.income .value{ color:var(--income); }
+.stat-card.expense .value{ color:var(--expense); }
+.stat-card .ribbon{
+  position:absolute; right:-26px; top:14px; width:110px; text-align:center;
+  transform:rotate(45deg); background:var(--gold); color:var(--ink); font-size:10px;
+  font-weight:700; padding:3px 0; letter-spacing:.05em; text-transform:uppercase;
+}
+
+/* ---------------- Section card head ---------------- */
+.section-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; gap:12px; flex-wrap:wrap; }
+.section-head h3{ font-family:var(--font-display); font-size:18px; margin:0; }
+
+.toolbar{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.toolbar input[type="search"], .toolbar select{
+  border:1px solid var(--line); background:var(--white); border-radius:var(--r-sm);
+  padding:9px 12px; font-size:13.5px; min-width:140px;
+}
+.toolbar input[type="search"]:focus, .toolbar select:focus{ outline:none; border-color:var(--ledger); }
+
+/* ---------------- Avatar / category chip in tables ---------------- */
+.row-thumb{
+  width:36px; height:36px; border-radius:8px; object-fit:cover; flex:none;
+  background:var(--paper-2); border:1px solid var(--line-soft);
+}
+.cat-chip{
+  display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:500;
+}
+.cat-dot{ width:8px; height:8px; border-radius:50%; background:var(--gold); flex:none; }
+
+.amount-cell{ font-family:var(--font-mono); font-weight:600; }
+.amount-cell.income{ color:var(--income); }
+.amount-cell.expense{ color:var(--expense); }
+
+/* ---------------- Tabs (page-level) ---------------- */
+.page-tabs{ display:flex; gap:6px; border-bottom:1px solid var(--line-soft); margin-bottom:20px; }
+.page-tabs button{
+  border:none; background:transparent; padding:10px 6px; font-weight:600; font-size:14px;
+  color:var(--ink-soft); cursor:pointer; position:relative; margin-right:14px;
+}
+.page-tabs button::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:transparent;
+}
+.page-tabs button.active{ color:var(--ink); }
+.page-tabs button.active::after{ background:var(--ledger); }
+
+/* ---------------- Pagination ---------------- */
+.pager{ display:flex; align-items:center; justify-content:center; gap:6px; margin-top:18px; }
+.pager button{
+  width:32px; height:32px; border-radius:8px; border:1px solid var(--line); background:var(--white);
+  cursor:pointer; font-size:13px; font-family:var(--font-mono);
+}
+.pager button.active{ background:var(--ledger); color:#fff; border-color:var(--ledger); }
+.pager button[disabled]{ opacity:.4; cursor:not-allowed; }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width:980px){
+  .stat-grid{ grid-template-columns:1fr; }
+}
+@media (max-width:860px){
+  .app-shell{ grid-template-columns:1fr; }
+  .sidebar{
+    position:fixed; left:0; top:0; bottom:0; width:240px; z-index:50;
+    transform:translateX(-100%); transition:transform .2s ease;
+  }
+  .sidebar.open{ transform:translateX(0); box-shadow:20px 0 40px rgba(0,0,0,.25); }
+  .menu-toggle{
+    display:flex; align-items:center; justify-content:center;
+    width:36px; height:36px; border-radius:8px; border:1px solid var(--line);
+    background:var(--white); cursor:pointer;
+  }
+  .sidebar-scrim{
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:40;
+  }
+  .sidebar-scrim.show{ display:block; }
+  .content{ padding:20px 16px 50px; }
+  .topbar{ padding:14px 16px; }
+}

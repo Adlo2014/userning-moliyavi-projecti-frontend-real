@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar — Kirish</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .auth-shell{
+    min-height:100vh; display:grid; grid-template-columns:1.05fr 1fr;
+  }
+  .auth-cover{
+    background:
+      radial-gradient(700px 420px at 15% 10%, rgba(228,185,106,.18), transparent 60%),
+      linear-gradient(160deg, var(--ledger-deep), var(--ledger) 70%);
+    color:var(--white); position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:48px;
+  }
+  .auth-cover::after{
+    content:""; position:absolute; inset:0;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 38px, rgba(255,255,255,.05) 39px);
+    pointer-events:none;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; position:relative; z-index:1; }
+  .brand .mark{
+    width:42px; height:42px; border-radius:10px; background:var(--gold);
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-display);
+    font-weight:700; color:var(--ledger-deep); font-size:20px; flex:none;
+  }
+  .brand .name{ font-family:var(--font-display); font-size:20px; }
+  .cover-quote{ position:relative; z-index:1; max-width:420px; }
+  .cover-quote .big{ font-family:var(--font-display); font-size:42px; line-height:1.12; font-weight:600; }
+  .cover-quote .gold{ color:var(--gold-soft); }
+  .cover-quote p.sub{ margin-top:16px; color:rgba(251,249,243,.75); font-size:15px; line-height:1.6; }
+  .ledger-stat-row{ position:relative; z-index:1; display:flex; gap:28px; }
+  .ledger-stat-row div b{ font-family:var(--font-mono); font-size:22px; display:block; }
+  .ledger-stat-row div span{ font-size:12px; color:rgba(251,249,243,.65); }
+
+  .auth-form-side{
+    display:flex; align-items:center; justify-content:center; padding:40px 24px;
+    background:var(--paper);
+  }
+  .auth-card{ width:100%; max-width:400px; }
+  .auth-card .eyebrow{ margin-bottom:6px; }
+  .auth-card h1{ font-family:var(--font-display); font-size:30px; margin:0 0 6px; }
+  .auth-card p.lead{ color:var(--ink-soft); font-size:14px; margin:0 0 28px; }
+
+  .tabs{ display:flex; gap:4px; background:var(--paper-2); border-radius:10px; padding:4px; margin-bottom:26px; }
+  .tabs button{
+    flex:1; border:none; background:transparent; padding:9px 0; border-radius:8px;
+    font-weight:600; font-size:13.5px; color:var(--ink-soft); cursor:pointer; transition:.15s;
+  }
+  .tabs button.active{ background:var(--white); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+
+  .role-pick{ display:flex; gap:10px; margin-bottom:18px; }
+  .role-pick label{
+    flex:1; border:1px solid var(--line); border-radius:10px; padding:10px 12px;
+    cursor:pointer; font-size:13px; font-weight:600; color:var(--ink-soft); text-align:center;
+    transition:.15s;
+  }
+  .role-pick input{ display:none; }
+  .role-pick input:checked + span{ color:var(--ledger-deep); }
+  .role-pick label:has(input:checked){ border-color:var(--ledger); background:rgba(47,82,51,.08); color:var(--ledger-deep); }
+
+  .form-pane{ display:none; }
+  .form-pane.active{ display:block; }
+
+  @media (max-width:880px){
+    .auth-shell{ grid-template-columns:1fr; }
+    .auth-cover{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-cover">
+    <div class="brand"><div class="mark">D</div><div class="name">Daftar</div></div>
+    <div class="cover-quote">
+      <div class="big">Har bir <span class="gold">so'm</span><br>o'z sahifasiga ega.</div>
+      <p class="sub">Daromad va xarajatlaringizni daftar singari tartibli yuriting — kategoriyalar, hamyonlar va har bir tranzaksiya bir joyda.</p>
+    </div>
+    <div class="ledger-stat-row">
+      <div><b>2</b><span>rol: admin / user</span></div>
+      <div><b>∞</b><span>tranzaksiya tarixi</span></div>
+      <div><b>24/7</b><span>hamyon nazorati</span></div>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card card card-pad" style="box-shadow:none;border:none;background:transparent;padding:0;">
+      <div class="eyebrow">Daftar / Hisob</div>
+      <h1 id="formTitle">Xush kelibsiz</h1>
+      <p class="lead" id="formLead">Hamyoningizni boshqarish uchun kiring.</p>
+
+      <div class="tabs">
+        <button class="active" data-tab="login" id="tabLoginBtn">Kirish</button>
+        <button data-tab="register" id="tabRegisterBtn">Ro'yxatdan o'tish</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form class="form-pane active" id="loginForm" data-pane="login">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="email@misol.uz" required>
+        </div>
+        <div class="field">
+          <label>Parol</label>
+          <input type="password" name="password" placeholder="••••••••" minlength="6" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="loginSubmit">Kirish</button>
+      </form>
+
+      <!-- REGISTER -->
+      <form class="form-pane" id="registerForm" data-pane="register">
+        <div class="field">
+          <label>To'liq ism</label>
+          <input type="text" name="username" placeholder="Ism Familiya" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="email@misol.uz" required>
+          </div>
+          <div class="field">
+            <label>Telefon</label>
+            <input type="text" name="tel_number" placeholder="+998 90 000 00 00" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Parol</label>
+          <input type="password" name="password" placeholder="kamida 6 ta belgi" minlength="6" required>
+        </div>
+        <div class="field">
+          <label>Hisob turi</label>
+          <div class="role-pick">
+            <label><input type="radio" name="role" value="user" checked><span>👤 Foydalanuvchi</span></label>
+            <label><input type="radio" name="role" value="admin"><span>🛠️ Admin</span></label>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="registerSubmit">Ro'yxatdan o'tish</button>
+      </form>
+
+      <p class="muted" style="font-size:12.5px;margin-top:22px;text-align:center;">
+        Backend manzili: <code id="apiBaseLabel" class="mono"></code>
+        — <a href="#" id="changeApiBase" style="text-decoration:underline;">o'zgartirish</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
